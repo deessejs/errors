@@ -1,5 +1,11 @@
 # @deessejs/errors
 
+## 3.0.0
+
+### Major Changes
+
+- 3b5be3d: Raise the minimum supported Node.js version to 24.
+
 ## 2.0.0
 
 ### Major Changes
