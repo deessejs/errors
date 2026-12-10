@@ -26,7 +26,8 @@ function paymentLabel(payment: Payment): string {
       return `Card ending ${payment.last4}`;
     case 'bank':
       return `Bank transfer to ${payment.iban}`;
-    default: return assertNever(payment);
+    default:
+      return assertNever(payment);
   }
 }
 ```
