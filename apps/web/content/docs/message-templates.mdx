@@ -101,7 +101,7 @@ const err = DataError({ payload: { id: 1, name: "Ada" } });
 console.log(err.message); // -> Invalid data: {"id":1,"name":"Ada"}
 ```
 
-## Deprecated: string template (removed in 2.0.0)
+## Schema string templates (removed in 2.0.0)
 
 The string-template form (`message: "Field {field} is invalid"`) was deprecated in 1.4.0 and **removed in 2.0.0** for the schema overload. A factory declared with a string `message` is no longer accepted alongside a schema; the schema overload requires a function-form `message`. The legacy no-schema form (no `fields` schema) still accepts a string `message`, and renders it without placeholder substitution:
 

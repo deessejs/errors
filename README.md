@@ -47,7 +47,7 @@
 
 ### Prerequisites
 
-- Node.js 22.x for consumers (the package emits ESM)
+- Node.js 24.x or later for consumers (the package emits ESM)
 - pnpm 10+ for development (`corepack enable` if not installed)
 - TypeScript 5.x for consumers (`dist/*.d.ts` is published)
 
@@ -90,7 +90,7 @@ causes(err); // [cause]
 
 | Runtime    | Minimum version      |
 | ---------- | -------------------- |
-| Node.js    | 22.0.0               |
+| Node.js    | 24.0.0 or later      |
 | pnpm       | 10 (for development) |
 | TypeScript | 5.x                  |
 
@@ -133,17 +133,17 @@ ESM-only. Consumers using a CJS resolver need to use dynamic `import()` or migra
 | ----------------------- | -------------- | -------------------------------------------------------------------------------------------------------- |
 | `@standard-schema/spec` | Yes, `>=1.0.0` | The interface used by `fields`. Schema implementations (Zod, Valibot, ArkType) are passed by the caller. |
 
-### Peer dependencies
+### Optional integration
 
-| Package                                        | Required                 | Notes                                                                                                                 |
-| ---------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| [@deessejs/fp](https://github.com/deessejs/fp) | Optional, peer `>=1.0.0` | Recommended if you want `Result`/`Try` types around `ErrorInstance`. Not required for using `@deessejs/errors` alone. |
+| Package                                        | Required                 | Notes                                                                                                              |
+| ---------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| [@deessejs/fp](https://github.com/deessejs/fp) | Optional sibling package | Recommended if you want `Result`/`Try` types around `ErrorInstance`. It is not a dependency of `@deessejs/errors`. |
 
 ### Engines
 
 | Field            | Value          |
 | ---------------- | -------------- |
-| `engines.node`   | `>=22.14.0`    |
+| `engines.node`   | `>=24.0.0`     |
 | `packageManager` | `pnpm@10.34.5` |
 
 ## Project structure

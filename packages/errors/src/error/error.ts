@@ -127,7 +127,7 @@ function warnLegacy(callSite: string): void {
   if (warnedLegacyCallSites.has(callSite)) return;
   warnedLegacyCallSites.add(callSite);
   console.warn(
-    `[@deessejs/errors] Legacy string-template form in \`error({...})\` is deprecated and will be removed in 2.0.0. ` +
+    `[@deessejs/errors] Legacy string-template form in \`error({...})\` was deprecated in 1.4.0 and remains accepted in 2.0.0. ` +
       `Migrate to \`fields: standardSchema + message: (data) => string\`. ` +
       `See https://github.com/deessejs/errors/blob/main/docs/internal/engineering/rfcs/0001-standard-schema-fields.md. ` +
       `(Site: ${callSite})`
@@ -448,8 +448,9 @@ const buildErrorInstance = (
  * object at the type level via `ObjectOutputSchema`, and a runtime
  * guard rejects malformed outputs.
  *
- * **Legacy path** (deprecated in 1.4.0, removed in 2.0.0): pass a
- * string `message`. No validation runs.
+ * **Legacy no-schema path**: pass a string `message`. It remains accepted
+ * in 2.0.0; string templates with `{field}` placeholders were deprecated
+ * in 1.4.0 and emit a runtime warning. No validation runs on this path.
  *
  * The schema overload returns `SchemaErrorFactory<I, O>`, whose
  * call signature is *not* conditional: a factory with a schema
@@ -477,7 +478,7 @@ const buildErrorInstance = (
  *
  * @example
  * ```typescript
- * // Legacy string-template form (deprecated, removed in 2.0.0)
+ * // Legacy no-schema string-template form (deprecated; still accepted in 2.0.0)
  * const LegacyError = error({
  *   name: 'LegacyError',
  *   message: 'Hello {name}',

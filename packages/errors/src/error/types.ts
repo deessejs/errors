@@ -342,7 +342,7 @@ export type ErrorInstance<TFields = Record<string, never>> = ErrorInstanceCore &
   from(cause: Error | ErrorInstance<any>): ErrorInstance<TFields>;
   /** Direct cause of this error. Walk `.cause` to follow the chain. */
   cause: Error | null;
-  /** Injected context data */
+  /** Initialized to null; the factory has no context option, and population behavior is unspecified. */
   context: Record<string, unknown> | null;
   /** Parent error factories for type checking */
   inherits?: AnyErrorFactory | readonly AnyErrorFactory[];
@@ -374,9 +374,9 @@ export type StandardErrorConfig<
 };
 
 /**
- * Legacy config: no schema, plain string message template.
- *
- * Marked `@deprecated` in 1.4.0; removed in 2.0.0.
+ * Legacy config: no schema and a string message. String templates with
+ * `{field}` placeholders are deprecated since 1.4.0 and remain accepted
+ * by the no-schema overload in 2.0.0.
  */
 export type LegacyErrorConfig = {
   /** Error name identifier */
@@ -392,8 +392,9 @@ export type LegacyErrorConfig = {
  *
  * - Standard path: supply `fields` (a `StandardSchemaV1`) and a function-form
  *   `message`. The args shape is inferred.
- * - Legacy path: omit `fields` or use a string `message`. Works in 1.4.0 with
- *   a deprecation warning; removed in 2.0.0.
+ * - Legacy path: omit `fields` and use a string `message`. This remains
+ *   accepted in 2.0.0; templates with `{field}` placeholders emit a
+ *   deprecation warning. Use the standard-schema path for validated fields.
  */
 export type ErrorConfig =
   | StandardErrorConfig<
