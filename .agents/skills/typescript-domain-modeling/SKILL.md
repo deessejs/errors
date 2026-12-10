@@ -1,6 +1,6 @@
 ---
 name: typescript-domain-modeling
-description: Model TypeScript domain variants, functional results, state transitions, and error boundaries in the standalone @deessejs/errors repository
+description: Model TypeScript domain unions, results, transitions, and Errors API boundaries
 ---
 
 # TypeScript domain modeling in `deessejs/errors`
