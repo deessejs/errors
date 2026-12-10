@@ -135,8 +135,8 @@ ESM-only. Consumers using a CJS resolver need to use dynamic `import()` or migra
 
 ### Peer dependencies
 
-| Package                                        | Required                 | Notes                                                                                                                 |
-| ---------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Package                                        | Required                 | Notes                                                                                                              |
+| ---------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
 | [@deessejs/fp](https://github.com/deessejs/fp) | Optional sibling package | Recommended if you want `Result`/`Try` types around `ErrorInstance`. It is not a dependency of `@deessejs/errors`. |
 
 ### Engines
