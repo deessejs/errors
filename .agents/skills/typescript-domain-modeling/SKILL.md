@@ -48,7 +48,7 @@ const map = <E, A, B>(result: Result<E, A>, f: (value: A) => B): Result<E, B> =>
 
 const flatMap = <E, A, F, B>(
   result: Result<E, A>,
-  f: (value: A) => Result<F, B>,
+  f: (value: A) => Result<F, B>
 ): Result<E | F, B> => result.ok ? f(result.value) : result;
 
 const parsePort = (text: string): Result<'invalid-port', number> => {
@@ -61,7 +61,7 @@ const parsePort = (text: string): Result<'invalid-port', number> => {
 const result = flatMap(parsePort('8080'), (port) =>
   port < 1024
     ? { ok: false, error: 'privileged-port' as const }
-    : { ok: true, value: { port } },
+    : { ok: true, value: { port } }
 );
 ```
 
