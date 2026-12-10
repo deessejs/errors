@@ -81,7 +81,7 @@ causes(err); // [cause]
 
 | Runtime    | Required                                                         |
 | ---------- | ---------------------------------------------------------------- |
-| Node.js    | `>=22.14.0`                                                      |
+| Node.js    | `>=24.0.0`                                                       |
 | pnpm       | `10` for development                                             |
 | TypeScript | `5.4` or later (the public `error()` overloads use `NoInfer<T>`) |
 

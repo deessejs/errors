@@ -63,7 +63,7 @@ import { error, causes } from '@deessejs/errors';
 const AppError = error({ name: 'AppError' });
 const ValidationError = error({ name: 'ValidationError' });
 
-// Build the chain: ValidationError -> DatabaseError -> AppError.
+// Build the chain: ValidationError -> native Error.
 const databaseErr = new Error('Database connection failed');
 const validationErr = ValidationError().from(databaseErr);
 const appErr = AppError().from(validationErr);
@@ -87,7 +87,7 @@ import { error, causes } from '@deessejs/errors';
 const AppError = error({ name: 'AppError' });
 const ValidationError = error({ name: 'ValidationError' });
 
-// Build the chain: ValidationError -> DatabaseError -> AppError.
+// Build the chain: ValidationError -> native Error.
 const databaseErr = new Error('DB connection failed');
 const validationErr = ValidationError().from(databaseErr);
 const appErr = AppError().from(validationErr);

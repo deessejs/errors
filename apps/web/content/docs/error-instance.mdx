@@ -113,7 +113,7 @@ console.log(chain[0].name); // -> ValidationError
 console.log(chain[1].message); // -> Database connection failed
 ```
 
-When you chain multiple errors, the new cause replaces the direct cause; the previous cause becomes the second link in the chain, keeping causal order.
+Each `from()` call replaces the direct cause. A replaced cause remains in the chain only if it is itself reachable through the new cause's `.cause` link; `from()` does not preserve the replaced cause automatically.
 
 ## The notes Property
 
@@ -137,7 +137,7 @@ Notes are stored as a readonly array of strings. To add notes, use `addNote()` r
 
 ## The context Property
 
-The `context` property holds additional data injected into the error. It is `null` by default and is meant to be set at construction time when an error needs to carry auxiliary data the schema doesn't cover.
+The `context` property is initialized to `null`. The current public factory API has no option for supplying context during construction.
 
 ```ts title="context.ts"
 import { error } from '@deessejs/errors';
@@ -148,7 +148,7 @@ const err = AppError();
 console.log(err.context); // -> null
 ```
 
-When no context has been set, `context` is `null`. To inject structured context, prefer carrying it through your factory's own schema and the `fields` slot — that keeps the data flow type-checked end to end.
+Use the factory's schema and the `fields` slot for structured, validated error data. The behavior and intended public contract for `context` remain unspecified.
 
 ## See Also
 

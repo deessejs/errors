@@ -31,7 +31,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: 'pnpm'
 
       - name: Cache Turborepo
@@ -63,7 +63,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: 'pnpm'
 
       - name: Cache Turborepo
@@ -82,7 +82,7 @@ jobs:
         run: pnpm lint
 
   # ============================================================================
-  # Tests (matrix: Node 20, 22, 24)
+  # Tests (matrix: minimum supported Node.js version)
   # ============================================================================
   test:
     name: Tests (node ${{ matrix.node }})
@@ -91,7 +91,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [20, 22, 24]
+        node: [24]
 
     steps:
       - name: Checkout
@@ -135,7 +135,7 @@ jobs:
         run: pnpm --filter web type-check:test
 
   # ============================================================================
-  # Type Check (matrix: Node 20, 22, 24)
+  # Type Check (matrix: minimum supported Node.js version)
   # ============================================================================
   type-check:
     name: Type Check (node ${{ matrix.node }})
@@ -144,7 +144,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [20, 22, 24]
+        node: [24]
 
     steps:
       - name: Checkout
@@ -188,7 +188,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: 'pnpm'
 
       - name: Cache Turborepo
@@ -225,7 +225,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: 'pnpm'
 
       - name: Cache Turborepo
@@ -267,7 +267,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: 'pnpm'
 
       - name: Install dependencies
@@ -295,7 +295,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Require changeset

@@ -27,7 +27,7 @@ bun add @deessejs/errors
 
 ## Requirements
 
-@deessejs/errors requires Node.js 18 or later. The library is written in TypeScript and ships with full type definitions, so no additional `@types` packages are needed.
+@deessejs/errors requires Node.js 24.0.0 or later. The package is ESM-only and ships with TypeScript declarations; no `@types` package is needed to consume its API.
 
 ## Import the Library
 
@@ -37,11 +37,10 @@ Once installed, you can import the core functions from the package:
 import { error, raise, is, causes } from '@deessejs/errors';
 ```
 
-You can also import specific functions if you prefer tree-shaking:
+The package currently exposes its API from the package root. Import the functions you need from that entry point:
 
 ```ts title="partial.ts"
-import { error } from '@deessejs/errors';
-import { is } from '@deessejs/errors';
+import { error, is } from '@deessejs/errors';
 ```
 
 ## TypeScript Configuration
@@ -73,7 +72,7 @@ console.log(err.name); // "TestError"
 console.log(err instanceof Error); // true
 ```
 
-Run this file with Node.js or your bundler to confirm everything works.
+Run this file with Node.js 24.0.0 or later, or with a compatible bundler, to confirm everything works.
 
 ## See Also
 
