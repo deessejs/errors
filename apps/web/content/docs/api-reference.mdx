@@ -265,7 +265,7 @@ The type of object returned by error factories. It extends the native Error type
 | fields | T | Validated (post-transform) fields, or the empty record for the no-schema form |
 | notes | string[] | Additional notes (PEP 678) |
 | cause | Error or null | Direct cause of this error. Each `.from()` call replaces the previous cause; the previous cause is reachable through its own `.cause` link. Use the top-level `causes()` function to walk the full chain. |
-| context | Record&lt;string, unknown&gt; or null | Injected context data |
+| context | Record&lt;string, unknown&gt; or null | Initialized to `null`. The factory has no construction-time option; population behavior is unspecified. |
 | inherits | ErrorFactory or ErrorFactory[] or undefined | Parent error factories (frozen snapshot taken at construction) |
 
 ### Methods
