@@ -342,7 +342,7 @@ export type ErrorInstance<TFields = Record<string, never>> = ErrorInstanceCore &
   from(cause: Error | ErrorInstance<any>): ErrorInstance<TFields>;
   /** Direct cause of this error. Walk `.cause` to follow the chain. */
   cause: Error | null;
-  /** Injected context data */
+  /** Initialized to null; the factory has no context option, and population behavior is unspecified. */
   context: Record<string, unknown> | null;
   /** Parent error factories for type checking */
   inherits?: AnyErrorFactory | readonly AnyErrorFactory[];

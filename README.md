@@ -133,7 +133,7 @@ ESM-only. Consumers using a CJS resolver need to use dynamic `import()` or migra
 | ----------------------- | -------------- | -------------------------------------------------------------------------------------------------------- |
 | `@standard-schema/spec` | Yes, `>=1.0.0` | The interface used by `fields`. Schema implementations (Zod, Valibot, ArkType) are passed by the caller. |
 
-### Peer dependencies
+### Optional integration
 
 | Package                                        | Required                 | Notes                                                                                                              |
 | ---------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
