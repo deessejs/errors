@@ -43,10 +43,7 @@ type Result<E, A> =
   | { ok: true; value: A }
   | { ok: false; error: E };
 
-function mapResult<E, A, B>(
-  result: Result<E, A>,
-  f: (value: A) => B
-): Result<E, B> {
+function mapResult<E, A, B>(result: Result<E, A>, f: (value: A) => B): Result<E, B> {
   if (!result.ok) return result;
   return { ok: true, value: f(result.value) };
 }
