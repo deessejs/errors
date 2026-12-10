@@ -43,26 +43,34 @@ type Result<E, A> =
   | { ok: true; value: A }
   | { ok: false; error: E };
 
-const map = <E, A, B>(result: Result<E, A>, f: (value: A) => B): Result<E, B> =>
-  result.ok ? { ok: true, value: f(result.value) } : result;
+function mapResult<E, A, B>(
+  result: Result<E, A>,
+  f: (value: A) => B
+): Result<E, B> {
+  if (!result.ok) return result;
+  return { ok: true, value: f(result.value) };
+}
 
-const flatMap = <E, A, F, B>(
+function flatMapResult<E, A, F, B>(
   result: Result<E, A>,
   f: (value: A) => Result<F, B>
-): Result<E | F, B> => result.ok ? f(result.value) : result;
+): Result<E | F, B> {
+  if (!result.ok) return result;
+  return f(result.value);
+}
 
-const parsePort = (text: string): Result<'invalid-port', number> => {
+function parsePort(text: string): Result<'invalid-port', number> {
   const value = Number(text);
-  return Number.isInteger(value) && value >= 1 && value <= 65535
-    ? { ok: true, value }
-    : { ok: false, error: 'invalid-port' };
-};
+  if (Number.isInteger(value) && value >= 1 && value <= 65535) {
+    return { ok: true, value };
+  }
+  return { ok: false, error: 'invalid-port' };
+}
 
-const result = flatMap(parsePort('8080'), (port) =>
-  port < 1024
-    ? { ok: false, error: 'privileged-port' as const }
-    : { ok: true, value: { port } }
-);
+const result = flatMapResult(parsePort('8080'), (port) => {
+  if (port < 1024) return { ok: false, error: 'privileged-port' as const };
+  return { ok: true, value: { port } };
+});
 ```
 
 Do not imply this `Result` is supplied by `@deessejs/errors`. For fallible boundary work, model expected failures explicitly when callers should branch; use exceptions when an exceptional failure is appropriate. Keep the two semantics intentional.
@@ -93,9 +101,10 @@ function transition(order: Order, event: OrderEvent): Transition<Order> {
       if (order.items.length === 0) return { ok: false, error: 'empty-order' };
       return { ok: true, value: { ...order, tag: 'submitted', orderId: event.orderId } };
     case 'submitted':
-      return event.type === 'cancel'
-        ? { ok: true, value: { tag: 'cancelled', reason: event.reason } }
-        : { ok: false, error: 'already-final' };
+      if (event.type === 'cancel') {
+        return { ok: true, value: { tag: 'cancelled', reason: event.reason } };
+      }
+      return { ok: false, error: 'already-final' };
     case 'cancelled':
       return { ok: false, error: 'already-final' };
     default:
