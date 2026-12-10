@@ -22,8 +22,10 @@ function assertNever(value: never): never {
 
 function paymentLabel(payment: Payment): string {
   switch (payment.kind) {
-    case 'card': return `Card ending ${payment.last4}`;
-    case 'bank': return `Bank transfer to ${payment.iban}`;
+    case 'card':
+      return `Card ending ${payment.last4}`;
+    case 'bank':
+      return `Bank transfer to ${payment.iban}`;
     default: return assertNever(payment);
   }
 }
