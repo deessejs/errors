@@ -19,7 +19,7 @@ This is **`@deessejs/errors`**, a TypeScript library that reimagines error handl
 
 ## TypeScript Modeling Skills
 
-Use the repo-local skill at [`.claude/skills/typescript-domain-modeling/SKILL.md`](.claude/skills/typescript-domain-modeling/SKILL.md) when a task:
+For matching tasks, consult the canonical repo-local skill at [`.agents/skills/typescript-domain-modeling/SKILL.md`](.agents/skills/typescript-domain-modeling/SKILL.md). The Claude Code skill entrypoint at `.claude/skills/typescript-domain-modeling/SKILL.md` points to that same guidance. Do not treat either file as a new package API. Use the skill when a task:
 
 - models variants, tagged/discriminated unions, or an ADT;
 - composes success/failure values with `Result`-like functions;
