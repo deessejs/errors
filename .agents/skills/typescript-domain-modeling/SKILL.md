@@ -12,9 +12,7 @@ Use this guidance for changes in this standalone repository. These examples are 
 Give every variant a literal tag, keep variant-specific data on that variant, and narrow on the tag. Use `never` at the boundary where all variants must be handled:
 
 ```ts
-type Payment =
-  | { kind: 'card'; last4: string }
-  | { kind: 'bank'; iban: string };
+type Payment = { kind: 'card'; last4: string } | { kind: 'bank'; iban: string };
 
 function assertNever(value: never): never {
   throw new Error(`Unhandled value: ${String(value)}`);
@@ -39,9 +37,7 @@ Adding a variant should make incomplete consumers fail type checking. Avoid broa
 TypeScript unions can represent algebraic data types. Keep success and failure payloads explicit, and make composition propagate failures without throwing:
 
 ```ts
-type Result<E, A> =
-  | { ok: true; value: A }
-  | { ok: false; error: E };
+type Result<E, A> = { ok: true; value: A } | { ok: false; error: E };
 
 function mapResult<E, A, B>(result: Result<E, A>, f: (value: A) => B): Result<E, B> {
   if (!result.ok) return result;
@@ -82,9 +78,7 @@ type Order =
   | { tag: 'submitted'; items: readonly string[]; orderId: string }
   | { tag: 'cancelled'; reason: string };
 
-type OrderEvent =
-  | { type: 'submit'; orderId: string }
-  | { type: 'cancel'; reason: string };
+type OrderEvent = { type: 'submit'; orderId: string } | { type: 'cancel'; reason: string };
 
 type TransitionError = 'empty-order' | 'already-final';
 type Transition<A> = Result<TransitionError, A>;
