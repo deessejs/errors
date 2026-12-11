@@ -17,6 +17,19 @@ This is **`@deessejs/errors`**, a TypeScript library that reimagines error handl
 
 - **Always communicate in English.** All explanations, comments, and documentation must be in English.
 
+## TypeScript Modeling Skills
+
+For matching tasks, consult the canonical repo-local skill at [`.agents/skills/typescript-domain-modeling/SKILL.md`](.agents/skills/typescript-domain-modeling/SKILL.md). The Claude Code skill entrypoint at `.claude/skills/typescript-domain-modeling/SKILL.md` points to that same guidance. Do not treat either file as a new package API. Use the skill when a task:
+
+- models variants, tagged/discriminated unions, or an ADT;
+- composes success/failure values with `Result`-like functions;
+- needs exhaustive handling with `never`;
+- models explicit states and events or reviews transition logic;
+- places side effects around domain logic; or
+- changes error identity, payload validation, causes, public types, or TypeScript compatibility.
+
+This repository is the standalone **`deessejs/errors`** package. “DS Mode” refers to a separate Deesse monorepo concept and is not an alias for this package or this skill. The skill examples teach TypeScript patterns; they do not add exports or APIs to `@deessejs/errors`.
+
 ## Branching Strategy
 
 This project uses a **staging-first** branching model. The convention is:
